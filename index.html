@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Echo — Safe Classroom Video Communication</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="top-bar glass">
+        <div>
+          <p class="eyebrow">Echo is live</p>
+          <h1>Midnight Lime Classroom</h1>
+        </div>
+        <button class="chip" id="aiSummaryBtn">AI Mode</button>
+      </header>
+
+      <main class="main-grid">
+        <section class="panel auth-panel glass">
+          <h2>Login / Sign Up</h2>
+          <p class="muted">Teachers, students, and schools can register safely.</p>
+          <form id="authForm">
+            <label>
+              Full name
+              <input required type="text" id="name" placeholder="Avery Jordan" />
+            </label>
+            <label>
+              Email
+              <input required type="email" id="email" placeholder="name@school.edu" />
+            </label>
+            <label>
+              Role
+              <select id="role">
+                <option value="teacher">Teacher</option>
+                <option value="student">Student</option>
+                <option value="school-admin">School Admin</option>
+              </select>
+            </label>
+            <label>
+              Enrollment mode
+              <select id="enrollment">
+                <option value="single-teacher">Individual Teacher</option>
+                <option value="whole-school">Whole School</option>
+              </select>
+            </label>
+            <label>
+              Age (for student safety routing)
+              <input type="number" min="5" max="100" id="age" value="16" />
+            </label>
+            <label>
+              Parent/Guardian contact (for under-18 digests)
+              <input type="text" id="guardian" placeholder="guardian@email.com" />
+            </label>
+            <div class="inline-actions">
+              <button type="submit" class="primary">Create Secure Account</button>
+              <button type="button" id="demoUser" class="chip">Load Demo User</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="panel tabs-panel">
+          <nav class="tabs glass">
+            <button class="tab active" data-tab="circles">Circles</button>
+            <button class="tab" data-tab="feed">Feed</button>
+            <button class="tab" data-tab="record">Record</button>
+            <button class="tab" data-tab="activity">Activity</button>
+            <button class="tab" data-tab="text">Text + Files</button>
+            <button class="tab" data-tab="history">Immutable History</button>
+          </nav>
+
+          <article class="tab-content active glass" id="circles">
+            <h2>Circles</h2>
+            <p class="muted">Teacher-student connection spaces with prompt deadlines.</p>
+            <div class="circle-grid" id="circleGrid"></div>
+          </article>
+
+          <article class="tab-content glass" id="feed">
+            <h2>Feed</h2>
+            <p class="muted">Safety-verified video responses in compact vertical cards.</p>
+            <div class="feed-grid" id="feedGrid"></div>
+          </article>
+
+          <article class="tab-content glass" id="record">
+            <h2>Record</h2>
+            <div class="record-stage">
+              <div class="camera-frame">
+                <p>Full-screen camera UI</p>
+                <span id="recordState">Ready</span>
+              </div>
+              <button id="recordBtn" class="record-btn">●</button>
+            </div>
+          </article>
+
+          <article class="tab-content glass" id="activity">
+            <h2>Activity</h2>
+            <ul id="activityList" class="activity-list"></ul>
+          </article>
+
+          <article class="tab-content glass" id="text">
+            <h2>Text + File Exchange</h2>
+            <form id="messageForm" class="message-form">
+              <textarea id="messageText" rows="3" placeholder="Send a secure text update..."></textarea>
+              <label class="file-pick">
+                Attach file(s):
+                <input type="file" id="fileInput" multiple />
+              </label>
+              <button class="primary" type="submit">Send Message</button>
+            </form>
+            <ul id="messageList" class="message-list"></ul>
+          </article>
+
+          <article class="tab-content glass" id="history">
+            <h2>Immutable Interaction Ledger</h2>
+            <p class="muted">All actions (video, text, files, AI summaries) are append-only and cannot be deleted.</p>
+            <ul id="historyList" class="history-list"></ul>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="aiDialog">
+      <h3>AI Mode: Interaction Summary</h3>
+      <p id="aiSummaryText"></p>
+      <button id="closeAi">Close</button>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
